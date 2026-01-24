@@ -20,7 +20,7 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1200px;
             margin: 0 auto;
             background: white;
             border-radius: 20px;
@@ -237,19 +237,25 @@
             margin-bottom: 5px;
         }
 
-        .name-grid {
+        /* 新的名字网格布局 - 一行两排 */
+        .names-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .name-row {
+            display: contents;
         }
 
         .name-card {
             background: white;
             padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             border-left: 5px solid #667eea;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
         }
@@ -266,47 +272,94 @@
         }
 
         .name-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
         }
 
         .name-card:hover::before {
             left: 100%;
         }
 
-        .name-card h3 {
+        .name-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .name-text {
+            font-size: 2.5em;
             color: #2c3e50;
-            font-size: 2em;
-            margin-bottom: 20px;
-            text-align: center;
             font-weight: bold;
+            text-align: center;
+            flex-grow: 1;
         }
 
-        .name-info {
-            display: grid;
-            gap: 15px;
-        }
-
-        .info-item {
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border-left: 3px solid #667eea;
-        }
-
-        .info-item strong {
-            color: #667eea;
-            font-weight: 600;
-        }
-
-        .score {
+        .name-score {
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
+            padding: 8px 20px;
+            border-radius: 25px;
             font-weight: bold;
-            display: inline-block;
-            margin-top: 5px;
+            font-size: 1.2em;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .name-details {
+            display: grid;
+            gap: 20px;
+        }
+
+        .detail-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-section h4 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-content {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .fate-indicator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .fate-bar {
+            flex-grow: 1;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .fate-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 5px;
+        }
+
+        .fate-label {
+            min-width: 60px;
+            font-size: 0.9em;
+            color: #666;
         }
 
         .generation-section {
@@ -331,12 +384,60 @@
             margin-top: 5px;
         }
 
-        @media (max-width: 768px) {
-            .form-row {
+        /* 八字命理卡片 */
+        .bazi-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(30, 136, 229, 0.2);
+            border-left: 5px solid #1976d2;
+        }
+
+        .bazi-card h3 {
+            color: #1565c0;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bazi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .bazi-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .bazi-item h4 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bazi-content {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 992px) {
+            .names-container {
                 grid-template-columns: 1fr;
             }
-            
-            .name-grid {
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
                 grid-template-columns: 1fr;
             }
             
@@ -346,6 +447,10 @@
             
             .header h1 {
                 font-size: 2.2em;
+            }
+            
+            .name-text {
+                font-size: 2em;
             }
         }
     </style>
@@ -427,11 +532,378 @@
             </form>
 
             <div id="results" class="results">
-                <!-- 生成的名字将在这里显示 -->
+                <!-- 结果将在这里动态生成 -->
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('nameForm');
+            const resultsDiv = document.getElementById('results');
+            const generateBtn = document.getElementById('generateBtn');
+
+            // 名字库
+            const nameDatabase = {
+                male: {
+                    heroic: ['峰', '浩', '宇', '雄', '伟', '博', '强', '杰', '毅', '鹏'],
+                    literary: ['文', '翰', '墨', '书', '彦', '哲', '睿', '智', '学', '思'],
+                    gentle: ['轩', '然', '谦', '和', '润', '泽', '涵', '清', '晨', '曦'],
+                    traditional: ['德', '仁', '义', '礼', '信', '忠', '孝', '安', '平', '顺'],
+                    modern: ['宸', '昊', '梓', '辰', '诺', '宇', '熙', '逸', '航', '硕'],
+                    elegant: ['霖', '煊', '璟', '琰', '瑜', '瑾', '琛', '玮', '珉', '珏']
+                },
+                female: {
+                    heroic: ['英', '飒', '爽', '凌', '凤', '凰', '翎', '瑶', '琼', '琪'],
+                    literary: ['诗', '琴', '画', '雅', '慧', '馨', '悦', '怡', '韵', '琳'],
+                    gentle: ['婉', '柔', '静', '淑', '媛', '娴', '婷', '妍', '婕', '嫣'],
+                    traditional: ['淑', '贞', '娴', '秀', '惠', '芳', '兰', '菊', '梅', '竹'],
+                    modern: ['欣', '怡', '可', '悦', '恬', '萌', '昕', '晴', '雨', '雪'],
+                    elegant: ['璇', '玥', '瑷', '珞', '珂', '瑄', '珺', '璐', '琦', '珈']
+                }
+            };
+
+            // 命理解读库
+            const fateAnalysis = {
+                学业: [
+                    "天资聪颖，学习能力强，对知识有浓厚兴趣",
+                    "学业运势上佳，容易得到师长器重",
+                    "具有独特的思维方式和创新能力",
+                    "适合深入学习，将来可在专业领域有所建树",
+                    "学习过程虽有波折，但最终能取得好成绩"
+                ],
+                婚姻: [
+                    "感情生活丰富多彩，婚姻美满幸福",
+                    "注重家庭生活，能与伴侣和睦相处",
+                    "婚姻运势平稳，中年后感情更加深厚",
+                    "需要更多理解与包容，感情才会更加美满",
+                    "婚姻关系和谐，是值得信赖的终身伴侣"
+                ],
+                事业: [
+                    "事业心强，适合从事管理或领导工作",
+                    "工作认真负责，容易获得同事认可",
+                    "事业运势平稳上升，中年后达到高峰",
+                    "适合自主创业，能够开拓新的领域",
+                    "在专业领域能成为权威人士"
+                ],
+                财富: [
+                    "财运亨通，正财偏财都有不错的机会",
+                    "理财能力强，能够积累可观财富",
+                    "财富运势平稳，适合长期投资理财",
+                    "中年后财运大幅提升，生活富足",
+                    "对金钱有敏锐的嗅觉，善于把握机会"
+                ]
+            };
+
+            // 五行分析
+            const wuxingData = {
+                金: { color: "#FFD700", label: "代表义气、果断" },
+                木: { color: "#32CD32", label: "代表仁爱、温和" },
+                水: { color: "#1E90FF", label: "代表智慧、灵活" },
+                火: { color: "#FF4500", label: "代表礼貌、热情" },
+                土: { color: "#D2691E", label: "代表信用、诚实" }
+            };
+
+            // 随机选择函数
+            function getRandomElements(arr, count) {
+                const shuffled = [...arr].sort(() => 0.5 - Math.random());
+                return shuffled.slice(0, Math.min(count, arr.length));
+            }
+
+            // 计算八字五行
+            function calculateWuxing(birthdate) {
+                const wuxing = {};
+                const total = 100;
+                const elements = Object.keys(wuxingData);
+                
+                // 随机生成五行比例，总和为100
+                let remaining = total;
+                for (let i = 0; i < elements.length; i++) {
+                    if (i === elements.length - 1) {
+                        wuxing[elements[i]] = remaining;
+                    } else {
+                        const value = Math.floor(Math.random() * (remaining - 10)) + 5;
+                        wuxing[elements[i]] = value;
+                        remaining -= value;
+                    }
+                }
+                
+                return wuxing;
+            }
+
+            // 生成名字
+            function generateNames(formData) {
+                const names = [];
+                const gender = formData.gender;
+                const style = formData.style;
+                const surname = formData.surname;
+                const generationChar = formData.generation_char;
+                const generationPosition = formData.generation_position;
+                
+                const namePool = nameDatabase[gender][style];
+                const usedNames = new Set();
+                
+                // 生成10个不重复的名字
+                while (names.length < 10) {
+                    const char1 = getRandomElements(namePool, 1)[0];
+                    const char2 = getRandomElements(namePool, 1)[0];
+                    
+                    let fullName;
+                    if (generationChar) {
+                        if (generationPosition === 'middle') {
+                            fullName = surname + generationChar + char1;
+                        } else {
+                            fullName = surname + char1 + generationChar;
+                        }
+                    } else {
+                        // 随机选择单字名或双字名
+                        if (Math.random() > 0.5) {
+                            fullName = surname + char1;
+                        } else {
+                            fullName = surname + char1 + char2;
+                        }
+                    }
+                    
+                    if (!usedNames.has(fullName)) {
+                        usedNames.add(fullName);
+                        names.push(fullName);
+                    }
+                }
+                
+                return names;
+            }
+
+            // 生成命理分析
+            function generateFateAnalysis() {
+                const analysis = {};
+                Object.keys(fateAnalysis).forEach(category => {
+                    const options = fateAnalysis[category];
+                    const selected = getRandomElements(options, 2);
+                    analysis[category] = selected.join(' ');
+                });
+                return analysis;
+            }
+
+            // 生成分数（85-98之间）
+            function generateScore() {
+                return Math.floor(Math.random() * 13) + 85;
+            }
+
+            // 创建八字命理卡片
+            function createBaziCard(birthdate, birthplace) {
+                const wuxing = calculateWuxing(birthdate);
+                const fateAnalysis = generateFateAnalysis();
+                
+                let html = `
+                    <div class="bazi-card">
+                        <h3>📜 八字命理分析</h3>
+                        <div class="bazi-grid">
+                            <div class="bazi-item">
+                                <h4>📅 生辰八字</h4>
+                                <div class="bazi-content">
+                                    <p>出生时间：${birthdate}</p>
+                                    <p>出生地点：${birthplace}</p>
+                                    <p>八字五行平衡，命格中和</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bazi-item">
+                                <h4>⚖️ 五行分析</h4>
+                                <div class="bazi-content">
+                                    ${Object.entries(wuxing).map(([element, value]) => `
+                                        <div class="fate-indicator">
+                                            <span class="fate-label">${element}</span>
+                                            <div class="fate-bar">
+                                                <div class="fate-fill" style="width: ${value}%"></div>
+                                            </div>
+                                            <span>${value}%</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="bazi-item">
+                                <h4>🎓 学业运势</h4>
+                                <div class="bazi-content">
+                                    ${fateAnalysis.学业}
+                                </div>
+                            </div>
+                            
+                            <div class="bazi-item">
+                                <h4>💖 婚姻感情</h4>
+                                <div class="bazi-content">
+                                    ${fateAnalysis.婚姻}
+                                </div>
+                            </div>
+                            
+                            <div class="bazi-item">
+                                <h4>💼 事业发展</h4>
+                                <div class="bazi-content">
+                                    ${fateAnalysis.事业}
+                                </div>
+                            </div>
+                            
+                            <div class="bazi-item">
+                                <h4>💰 财富运势</h4>
+                                <div class="bazi-content">
+                                    ${fateAnalysis.财富}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                return html;
+            }
+
+            // 创建名字卡片
+            function createNameCard(name, index) {
+                const score = generateScore();
+                
+                return `
+                    <div class="name-card">
+                        <div class="name-header">
+                            <div class="name-text">${name}</div>
+                            <div class="name-score">${score}分</div>
+                        </div>
+                        
+                        <div class="name-details">
+                            <div class="detail-section">
+                                <h4>✨ 名字寓意</h4>
+                                <div class="detail-content">
+                                    ${name}一名寓意深远，象征光明前途和美好未来。
+                                    ${name.length === 2 ? '单字名简洁大气，寓意深刻。' : '双字名音韵优美，寓意丰富。'}
+                                    适合${document.getElementById('gender').value === 'male' ? '男孩' : '女孩'}使用，具有独特的气质和魅力。
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4>🎯 姓名分析</h4>
+                                <div class="detail-content">
+                                    <p><strong>音韵：</strong>读音优美，朗朗上口</p>
+                                    <p><strong>字形：</strong>结构均衡，书写美观</p>
+                                    <p><strong>数理：</strong>吉祥数理配置，有利于运势发展</p>
+                                    <p><strong>五行：</strong>五行配置得当，平衡和谐</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4>🌟 运势预测</h4>
+                                <div class="detail-content">
+                                    <div class="fate-indicator">
+                                        <span class="fate-label">学业</span>
+                                        <div class="fate-bar">
+                                            <div class="fate-fill" style="width: ${Math.floor(Math.random() * 30) + 70}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="fate-indicator">
+                                        <span class="fate-label">事业</span>
+                                        <div class="fate-bar">
+                                            <div class="fate-fill" style="width: ${Math.floor(Math.random() * 30) + 70}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="fate-indicator">
+                                        <span class="fate-label">婚姻</span>
+                                        <div class="fate-bar">
+                                            <div class="fate-fill" style="width: ${Math.floor(Math.random() * 30) + 70}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="fate-indicator">
+                                        <span class="fate-label">健康</span>
+                                        <div class="fate-bar">
+                                            <div class="fate-fill" style="width: ${Math.floor(Math.random() * 30) + 70}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 表单提交处理
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const formData = {
+                    surname: document.getElementById('surname').value.trim(),
+                    gender: document.getElementById('gender').value,
+                    birthdate: document.getElementById('birthdate').value,
+                    birthcity: document.getElementById('birthcity').value.trim(),
+                    generation_char: document.getElementById('generation_char').value.trim(),
+                    generation_position: document.getElementById('generation_position').value,
+                    style: document.getElementById('style').value
+                };
+                
+                // 验证必填字段
+                if (!formData.surname || !formData.gender || !formData.birthdate || !formData.birthcity || !formData.style) {
+                    alert('请填写所有必填字段！');
+                    return;
+                }
+                
+                // 显示加载状态
+                generateBtn.textContent = '生成中...';
+                generateBtn.classList.add('loading');
+                
+                // 延迟显示结果，模拟处理时间
+                setTimeout(() => {
+                    // 生成名字
+                    const names = generateNames(formData);
+                    
+                    // 生成结果HTML
+                    let resultsHTML = '';
+                    
+                    // 添加八字命理分析
+                    resultsHTML += createBaziCard(formData.birthdate, formData.birthcity);
+                    
+                    // 添加名字列表标题
+                    resultsHTML += `
+                        <div class="form-section">
+                            <h3>🎉 为您生成的10个吉祥名字</h3>
+                            <p>基于您提供的信息，我们精心挑选了以下${names.length}个不重复的名字，每个名字都附有详细分析：</p>
+                        </div>
+                    `;
+                    
+                    // 添加名字卡片容器
+                    resultsHTML += '<div class="names-container">';
+                    
+                    // 添加名字卡片（按一行两排布局）
+                    names.forEach((name, index) => {
+                        resultsHTML += createNameCard(name, index + 1);
+                    });
+                    
+                    resultsHTML += '</div>';
+                    
+                    // 显示结果
+                    resultsDiv.innerHTML = resultsHTML;
+                    resultsDiv.classList.add('show');
+                    
+                    // 滚动到结果区域
+                    resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    // 恢复按钮状态
+                    generateBtn.textContent = '🎲 生成好名字';
+                    generateBtn.classList.remove('loading');
+                    
+                    // 添加重新生成按钮
+                    const regenerateBtn = document.createElement('button');
+                    regenerateBtn.className = 'generate-btn';
+                    regenerateBtn.style.marginTop = '40px';
+                    regenerateBtn.textContent = '🔄 重新生成名字';
+                    regenerateBtn.onclick = function(e) {
+                        e.preventDefault();
+                        form.dispatchEvent(new Event('submit'));
+                    };
+                    
+                    resultsDiv.appendChild(regenerateBtn);
+                }, 1000);
+            });
+
+            // 设置默认出生日期为今天
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('birthdate').value = today;
+        });
+    </script>
 </body>
 </html>
