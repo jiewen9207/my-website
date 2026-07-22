@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>🐾 小动物人格测试</title>
+    <style>
+        /* ========== 全局重置 & 字体 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'HarmonyOS Sans SC', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #fdf6f0 0%, #f8ece4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* ========== 主容器 ========== */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 248, 244, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 20px 60px rgba(180, 140, 120, 0.20), 0 8px 24px rgba(180, 140, 120, 0.10);
+            padding: 28px 24px 36px;
+            border: 1px solid rgba(255, 240, 235, 0.6);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(255, 215, 200, 0.30) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .app-container::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(230, 200, 210, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ========== 通用 ========== */
+        .page {
+            display: none;
+            animation: fadeSlide 0.45s ease forwards;
+            position: relative;
+            z-index: 1;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== 欢迎页 ========== */
+        .welcome-header {
+            text-align: center;
+            padding: 10px 0 6px;
+        }
+        .welcome-header .big-emoji {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 8px;
+            animation: floatY 3s ease-in-out infinite;
+        }
+        @keyframes floatY {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .welcome-header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #5a3e3a;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .welcome-header h1 span {
+            background: linear-gradient(135deg, #d9a89c, #c4867a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .welcome-header .subtitle {
+            font-size: 15px;
+            color: #a7857a;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+            font-weight: 400;
+        }
+
+        .welcome-animals {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 14px;
+            margin: 24px 0 18px;
+            padding: 8px 0;
+        }
+        .welcome-animals .animal-icon {
+            font-size: 34px;
+            background: rgba(255, 240, 235, 0.6);
+            padding: 6px 12px;
+            border-radius: 40px;
+            box-shadow: 0 2px 8px rgba(180, 140, 120, 0.08);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 28px;
+            line-height: 1.4;
+        }
+        .welcome-animals .animal-icon small {
+            font-size: 13px;
+            color: #7a6058;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        .welcome-animals .animal-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .welcome-desc {
+            background: rgba(255, 240, 235, 0.45);
+            border-radius: 24px;
+            padding: 18px 20px;
+            margin: 16px 0 24px;
+            text-align: center;
+            font-size: 15px;
+            color: #5a403a;
+            line-height: 1.7;
+            border: 1px solid rgba(255, 225, 215, 0.3);
+        }
+        .welcome-desc strong {
+            color: #c4867a;
+            font-weight: 600;
+        }
+
+        .btn-start {
+            display: block;
+            width: 100%;
+            padding: 18px 0;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #e8c4b8, #d9a89c);
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 24px rgba(200, 150, 135, 0.35);
+            margin-top: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(200, 150, 135, 0.40);
+        }
+        .btn-start:active {
+            transform: scale(0.97);
+        }
+        .btn-start::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.15) 100%);
+            pointer-events: none;
+        }
+
+        /* ========== 答题页 ========== */
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .progress-bar-wrap {
+            flex: 1;
+            height: 6px;
+            background: rgba(200, 175, 165, 0.25);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #e8c4b8, #d9a89c);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .progress-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #7a6058;
+            white-space: nowrap;
+            min-width: 44px;
+            text-align: right;
+        }
+
+        .question-number {
+            font-size: 13px;
+            color: #b09085;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3e2e2a;
+            line-height: 1.5;
+            margin-bottom: 22px;
+            min-height: 56px;
+            padding-right: 4px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .option-item {
+            background: rgba(255, 248, 245, 0.7);
+            border: 2px solid rgba(220, 195, 185, 0.25);
+            border-radius: 18px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(180, 140, 120, 0.04);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .option-item:hover {
+            background: rgba(255, 240, 235, 0.8);
+            border-color: rgba(200, 165, 155, 0.4);
+            transform: translateX(4px);
+        }
+        .option-item.selected {
+            background: rgba(235, 210, 200, 0.5);
+            border-color: #d9a89c;
+            box-shadow: 0 4px 16px rgba(200, 150, 135, 0.15);
+        }
+        .option-item .option-label {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(200, 175, 165, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #7a6058;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .option-item.selected .option-label {
+            background: #d9a89c;
+            color: #fff;
+        }
+        .option-item .option-emoji {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .option-item .option-text {
+            font-size: 16px;
+            color: #3e2e2a;
+            font-weight: 450;
+            line-height: 1.3;
+        }
+
+        .quiz-nav {
+            display: flex;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .quiz-nav button {
+            flex: 1;
+            padding: 14px 0;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+        .btn-prev {
+            background: rgba(220, 195, 185, 0.25);
+            color: #7a6058;
+            flex: 0.5;
+        }
+        .btn-prev:hover {
+            background: rgba(220, 195, 185, 0.4);
+        }
+        .btn-prev:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-next {
+            background: linear-gradient(135deg, #e8c4b8, #d9a89c);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(200, 150, 135, 0.25);
+        }
+        .btn-next:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(200, 150, 135, 0.30);
+        }
+        .btn-next:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-next:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #e8b4a8, #d99a8c);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(200, 140, 125, 0.30);
+            flex: 1;
+        }
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(200, 140, 125, 0.35);
+        }
+        .btn-submit:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ========== 结果页 ========== */
+        .result-header {
+            text-align: center;
+            padding: 4px 0 10px;
+        }
+        .result-header .result-emoji {
+            font-size: 76px;
+            display: block;
+            line-height: 1.2;
+            animation: floatY 3s ease-in-out infinite;
+        }
+        .result-header .result-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3e2e2a;
+            margin-top: 2px;
+        }
+        .result-header .result-type {
+            font-size: 16px;
+            color: #b09085;
+            font-weight: 500;
+            letter-spacing: 1px;
+            background: rgba(200, 175, 165, 0.15);
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 40px;
+            margin-top: 4px;
+        }
+
+        .result-desc {
+            background: rgba(255, 240, 235, 0.45);
+            border-radius: 24px;
+            padding: 18px 20px;
+            margin: 18px 0 16px;
+            font-size: 15px;
+            color: #4a3833;
+            line-height: 1.8;
+            border: 1px solid rgba(255, 225, 215, 0.25);
+        }
+
+        .result-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 12px;
+            margin: 8px 0 18px;
+        }
+        .result-tags span {
+            background: rgba(220, 195, 185, 0.20);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            color: #6a5048;
+            font-weight: 450;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(200, 175, 165, 0.15);
+        }
+
+        .result-scores {
+            margin: 18px 0 22px;
+        }
+        .result-scores .score-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #8a7068;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .score-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .score-row .score-emoji {
+            font-size: 18px;
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .score-row .score-label {
+            font-size: 14px;
+            color: #5a403a;
+            font-weight: 450;
+            width: 44px;
+            flex-shrink: 0;
+        }
+        .score-row .score-bar-bg {
+            flex: 1;
+            height: 8px;
+            background: rgba(200, 175, 165, 0.18);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .score-row .score-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 0%;
+        }
+        .score-row .score-percent {
+            font-size: 14px;
+            font-weight: 500;
+            color: #7a6058;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .result-actions button {
+            flex: 1;
+            padding: 14px 0;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.5px;
+        }
+        .btn-retest {
+            background: rgba(220, 195, 185, 0.25);
+            color: #7a6058;
+            flex: 0.6;
+        }
+        .btn-retest:hover {
+            background: rgba(220, 195, 185, 0.4);
+        }
+        .btn-share {
+            background: linear-gradient(135deg, #e8c4b8, #d9a89c);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(200, 150, 135, 0.25);
+            flex: 1;
+        }
+        .btn-share:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(200, 150, 135, 0.30);
+        }
+        .btn-share:active {
+            transform: scale(0.97);
+        }
+
+        /* ========== 辅助 ========== */
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 440px) {
+            .app-container {
+                padding: 20px 16px 28px;
+                border-radius: 32px;
+            }
+            .welcome-header .big-emoji {
+                font-size: 56px;
+            }
+            .welcome-header h1 {
+                font-size: 26px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option-item {
+                padding: 14px 16px;
+                gap: 12px;
+            }
+            .option-item .option-text {
+                font-size: 15px;
+            }
+            .result-header .result-emoji {
+                font-size: 60px;
+            }
+            .result-header .result-name {
+                font-size: 24px;
+            }
+            .welcome-animals .animal-icon {
+                font-size: 22px;
+                padding: 4px 10px;
+            }
+            .welcome-animals .animal-icon small {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .app-container {
+                padding: 16px 12px 24px;
+                border-radius: 24px;
+            }
+            .welcome-header h1 {
+                font-size: 22px;
+            }
+            .question-text {
+                font-size: 16px;
+            }
+            .option-item {
+                padding: 12px 14px;
+                gap: 10px;
+            }
+            .option-item .option-text {
+                font-size: 14px;
+            }
+            .quiz-nav button {
+                font-size: 14px;
+                padding: 12px 0;
+            }
+            .result-header .result-emoji {
+                font-size: 50px;
+            }
+            .result-header .result-name {
+                font-size: 20px;
+            }
+            .result-actions button {
+                font-size: 14px;
+                padding: 12px 0;
+            }
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(200, 175, 165, 0.08);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(200, 175, 165, 0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="app">
+
+        <!-- ==================== 欢迎页 ==================== -->
+        <div class="page active" id="page-welcome">
+            <div class="welcome-header">
+                <span class="big-emoji">🐾</span>
+                <h1>小动物<span>人格测试</span></h1>
+                <div class="subtitle">✨ 测测你内心住着哪种小动物 ✨</div>
+            </div>
+
+            <div class="welcome-animals">
+                <span class="animal-icon">🐱 <small>小猫</small></span>
+                <span class="animal-icon">🐶 <small>小狗</small></span>
+                <span class="animal-icon">🐰 <small>兔子</small></span>
+                <span class="animal-icon">🦊 <small>狐狸</small></span>
+                <span class="animal-icon">🐼 <small>熊猫</small></span>
+                <span class="animal-icon">🦌 <small>小鹿</small></span>
+            </div>
+
+            <div class="welcome-desc">
+                🌸 通过 <strong>10 道</strong> 趣味选择题<br />
+                发现你隐藏的动物人格特质<br />
+                看看你是 <strong>独立优雅的小猫</strong>，还是 <strong>热情忠诚的小狗</strong> 呢？
+            </div>
+
+            <button class="btn-start" id="btnStart">开始测试 →</button>
+        </div>
+
+        <!-- ==================== 答题页 ==================== -->
+        <div class="page" id="page-quiz">
+            <div class="quiz-progress">
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">1/10</span>
+            </div>
+
+            <div class="question-number" id="questionNumber">第 1 题</div>
+            <div class="question-text" id="questionText">加载题目中...</div>
+
+            <div class="options-grid" id="optionsContainer">
+                <!-- 由 JS 动态生成 -->
+            </div>
+
+            <div class="quiz-nav">
+                <button class="btn-prev" id="btnPrev">← 上一题</button>
+                <button class="btn-next" id="btnNext">下一题 →</button>
+                <button class="btn-submit" id="btnSubmit" style="display:none;">✨ 查看结果</button>
+            </div>
+        </div>
+
+        <!-- ==================== 结果页 ==================== -->
+        <div class="page" id="page-result">
+            <div class="result-header">
+                <span class="result-emoji" id="resultEmoji">🐱</span>
+                <div class="result-name" id="resultName">小猫咪</div>
+                <div class="result-type" id="resultType">独立优雅型</div>
+            </div>
+
+            <div class="result-desc" id="resultDesc">
+                你像一只优雅的小猫，独立自主，有自己的小世界...
+            </div>
+
+            <div class="result-tags" id="resultTags">
+                <span>#独立</span>
+                <span>#优雅</span>
+                <span>#敏感</span>
+            </div>
+
+            <div class="result-scores">
+                <div class="score-title">📊 你的动物人格成分</div>
+                <div id="scoreBars">
+                    <!-- 由 JS 动态生成 -->
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-retest" id="btnRetest">🔄 重新测试</button>
+                <button class="btn-share" id="btnShare">📤 分享结果</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================================================================
+        //  数据
+        // ================================================================
+
+        // 动物定义
+        const ANIMALS = {
+            cat: {
+                id: 'cat',
+                emoji: '🐱',
+                name: '小猫咪',
+                type: '独立优雅型',
+                desc: '你像一只优雅的小猫，独立自主，有自己的小世界。你敏感细腻，善于观察，享受独处的时光，但也渴望被理解和关爱。你身上有一种从容不迫的气质，让人忍不住想靠近。',
+                tags: ['#独立', '#优雅', '#敏感', '#自由', '#神秘'],
+                color: '#d9a89c'
+            },
+            dog: {
+                id: 'dog',
+                emoji: '🐶',
+                name: '小狗狗',
+                type: '热情忠诚型',
+                desc: '你像一只热情的小狗，永远充满活力，对生活充满热爱。你忠诚可靠，是朋友眼中的小太阳，总是能给身边的人带来温暖和快乐。你的笑容有着强大的感染力。',
+                tags: ['#热情', '#忠诚', '#友善', '#活力', '#阳光'],
+                color: '#e8b88a'
+            },
+            rabbit: {
+                id: 'rabbit',
+                emoji: '🐰',
+                name: '小兔子',
+                type: '温柔善良型',
+                desc: '你像一只温柔的小兔子，善良体贴，心思细腻。你总是为他人着想，懂得倾听和陪伴，是朋友心中最温暖的存在。你的柔软和善意，是这个世界上最美好的东西。',
+                tags: ['#温柔', '#善良', '#细腻', '#治愈', '#软萌'],
+                color: '#e8c4b0'
+            },
+            fox: {
+                id: 'fox',
+                emoji: '🦊',
+                name: '小狐狸',
+                type: '聪明社交型',
+                desc: '你像一只聪明的小狐狸，机智灵活，善于社交。你有着敏锐的洞察力和出色的沟通能力，总能在各种场合中游刃有余。你的智慧和魅力，让人过目不忘。',
+                tags: ['#聪明', '#机智', '#社交', '#灵活', '#魅力'],
+                color: '#e8a87c'
+            },
+            panda: {
+                id: 'panda',
+                emoji: '🐼',
+                name: '小熊猫',
+                type: '温和治愈型',
+                desc: '你像一只憨态可掬的熊猫，温和从容，有着强大的治愈力。你懂得享受生活，随遇而安，是朋友身边的"小确幸"制造机。你的存在，就是最温暖的陪伴。',
+                tags: ['#温和', '#治愈', '#慵懒', '#乐观', '#可爱'],
+                color: '#b8b0a8'
+            },
+            deer: {
+                id: 'deer',
+                emoji: '🦌',
+                name: '小鹿',
+                type: '敏感文艺型',
+                desc: '你像一只优雅的小鹿，敏感温柔，有着独特的艺术气质。你善于感受生活中的美好，追求精神世界的丰盈，是浪漫的梦想家。你的内心，藏着一片诗意的森林。',
+                tags: ['#优雅', '#敏感', '#文艺', '#温柔', '#浪漫'],
+                color: '#b8a898'
+            }
+        };
+
+        // 动物 ID 列表（用于遍历）
+        const ANIMAL_IDS = ['cat', 'dog', 'rabbit', 'fox', 'panda', 'deer'];
+
+        // 10 道题目，每道题 4 个选项，每个选项对应一种动物
+        const QUESTIONS = [{
+            id: 1,
+            text: '周末你更享受怎么度过？',
+            options: [
+                { animalId: 'cat', emoji: '📖', text: '一个人窝在沙发里看书 / 追剧' },
+                { animalId: 'dog', emoji: '🌳', text: '约上好友去户外尽情玩耍' },
+                { animalId: 'rabbit', emoji: '🧁', text: '在家做手工、烘焙或园艺' },
+                { animalId: 'fox', emoji: '🗺️', text: '探索城市里新的有趣角落' }
+            ]
+        }, {
+            id: 2,
+            text: '在社交场合中，你通常扮演什么角色？',
+            options: [
+                { animalId: 'dog', emoji: '☀️', text: '热情开朗，是大家的开心果' },
+                { animalId: 'rabbit', emoji: '🌸', text: '温柔友善，但有点小害羞' },
+                { animalId: 'fox', emoji: '🎭', text: '游刃有余，轻松 hold 住全场' },
+                { animalId: 'deer', emoji: '🌙', text: '安静优雅，静静观察一切' }
+            ]
+        }, {
+            id: 3,
+            text: '遇到压力或困难时，你的第一反应是？',
+            options: [
+                { animalId: 'cat', emoji: '🛋️', text: '躲进自己的小世界独自消化' },
+                { animalId: 'dog', emoji: '🤗', text: '立刻找朋友倾诉和寻求支持' },
+                { animalId: 'fox', emoji: '🧠', text: '冷静分析，理性制定解决方案' },
+                { animalId: 'panda', emoji: '🍵', text: '用美食、购物或睡觉来缓解' }
+            ]
+        }, {
+            id: 4,
+            text: '你更喜欢什么样的工作 / 学习氛围？',
+            options: [
+                { animalId: 'cat', emoji: '🖥️', text: '独立安静，不被打扰的空间' },
+                { animalId: 'rabbit', emoji: '🤝', text: '温柔和谐，互帮互助的氛围' },
+                { animalId: 'fox', emoji: '💡', text: '灵活多变，充满创意和挑战' },
+                { animalId: 'deer', emoji: '🎨', text: '优雅舒适，有艺术气息的环境' }
+            ]
+        }, {
+            id: 5,
+            text: '朋友们最常用来形容你的词是？',
+            options: [
+                { animalId: 'dog', emoji: '🔥', text: '热情小太阳，永远充满活力' },
+                { animalId: 'rabbit', emoji: '💕', text: '温柔又贴心，善解人意' },
+                { animalId: 'fox', emoji: '🧩', text: '聪明机智，古灵精怪' },
+                { animalId: 'panda', emoji: '🧸', text: '治愈系，让人感到放松' }
+            ]
+        }, {
+            id: 6,
+            text: '你理想中的生活状态是？',
+            options: [
+                { animalId: 'cat', emoji: '🌊', text: '自由自在，不受拘束' },
+                { animalId: 'dog', emoji: '🎉', text: '热热闹闹，充满欢声笑语' },
+                { animalId: 'rabbit', emoji: '🌅', text: '岁月静好，温柔安稳' },
+                { animalId: 'deer', emoji: '🌿', text: '优雅从容，有艺术相伴' }
+            ]
+        }, {
+            id: 7,
+            text: '在感情中，你更倾向于？',
+            options: [
+                { animalId: 'cat', emoji: '🔮', text: '保持独立，慢慢建立信任' },
+                { animalId: 'fox', emoji: '⚖️', text: '理性思考，不轻易动心' },
+                { animalId: 'panda', emoji: '☁️', text: '慵懒随性，享受当下的陪伴' },
+                { animalId: 'deer', emoji: '💞', text: '敏感细腻，渴望灵魂共鸣' }
+            ]
+        }, {
+            id: 8,
+            text: '你觉得自己最大的优势是？',
+            options: [
+                { animalId: 'dog', emoji: '🛡️', text: '忠诚可靠，值得信赖' },
+                { animalId: 'rabbit', emoji: '❤️', text: '温柔善良，有同理心' },
+                { animalId: 'panda', emoji: '🌈', text: '随遇而安，心态超好' },
+                { animalId: 'deer', emoji: '✨', text: '优雅从容，有独特审美' }
+            ]
+        }, {
+            id: 9,
+            text: '你更偏爱哪种风格？',
+            options: [
+                { animalId: 'cat', emoji: '🖤', text: '简约高级，独立自信' },
+                { animalId: 'dog', emoji: '🧡', text: '活力四射，阳光向上' },
+                { animalId: 'rabbit', emoji: '🎀', text: '温柔甜美，软萌可爱' },
+                { animalId: 'panda', emoji: '🧘', text: '慵懒舒适，治愈温馨' }
+            ]
+        }, {
+            id: 10,
+            text: '面对需要帮助的陌生人，你会？',
+            options: [
+                { animalId: 'cat', emoji: '👀', text: '默默关注，适时出手' },
+                { animalId: 'dog', emoji: '🤲', text: '热情主动，全力相助' },
+                { animalId: 'fox', emoji: '🦉', text: '灵活应对，用智慧帮助' },
+                { animalId: 'deer', emoji: '🌸', text: '温柔关怀，给予情感支持' }
+            ]
+        }];
+
+        // ================================================================
+        //  状态
+        // ================================================================
+
+        let currentIndex = 0; // 当前题目索引 (0~9)
+        const answers = new Array(QUESTIONS.length).fill(null); // 存储每道题选择的 animalId
+
+        // ================================================================
+        //  DOM 引用
+        // ================================================================
+
+        const $ = (id) => document.getElementById(id);
+        const pageWelcome = $('page-welcome');
+        const pageQuiz = $('page-quiz');
+        const pageResult = $('page-result');
+        const btnStart = $('btnStart');
+        const progressFill = $('progressFill');
+        const progressText = $('progressText');
+        const questionNumber = $('questionNumber');
+        const questionText = $('questionText');
+        const optionsContainer = $('optionsContainer');
+        const btnPrev = $('btnPrev');
+        const btnNext = $('btnNext');
+        const btnSubmit = $('btnSubmit');
+        const btnRetest = $('btnRetest');
+        const btnShare = $('btnShare');
+        const resultEmoji = $('resultEmoji');
+        const resultName = $('resultName');
+        const resultType = $('resultType');
+        const resultDesc = $('resultDesc');
+        const resultTags = $('resultTags');
+        const scoreBars = $('scoreBars');
+
+        // ================================================================
+        //  工具函数
+        // ================================================================
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 选项字母
+        const LABELS = ['A', 'B', 'C', 'D'];
+
+        // ================================================================
+        //  页面切换
+        // ================================================================
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                // 重新触发动画
+                target.style.animation = 'none';
+                requestAnimationFrame(() => {
+                    target.style.animation = '';
+                });
+            }
+        }
+
+        // ================================================================
+        //  渲染题目
+        // ================================================================
+
+        function renderQuestion() {
+            const q = QUESTIONS[currentIndex];
+            const total = QUESTIONS.length;
+
+            // 进度
+            const pct = ((currentIndex + 1) / total) * 100;
+            progressFill.style.width = pct + '%';
+            progressText.textContent = `${currentIndex + 1}/${total}`;
+
+            // 题号 & 题目
+            questionNumber.textContent = `第 ${currentIndex + 1} 题`;
+            questionText.textContent = q.text;
+
+            // 选项
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item';
+                if (answers[currentIndex] === opt.animalId) {
+                    div.classList.add('selected');
+                }
+                div.dataset.animalId = opt.animalId;
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'option-label';
+                labelSpan.textContent = LABELS[idx];
+
+                const emojiSpan = document.createElement('span');
+                emojiSpan.className = 'option-emoji';
+                emojiSpan.textContent = opt.emoji;
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'option-text';
+                textSpan.textContent = opt.text;
+
+                div.appendChild(labelSpan);
+                div.appendChild(emojiSpan);
+                div.appendChild(textSpan);
+
+                // 点击选择
+                div.addEventListener('click', function() {
+                    selectOption(opt.animalId);
+                });
+
+                optionsContainer.appendChild(div);
+            });
+
+            // 按钮状态
+            const hasAnswer = answers[currentIndex] !== null;
+            btnNext.style.display = (currentIndex < total - 1) ? 'block' : 'none';
+            btnSubmit.style.display = (currentIndex === total - 1) ? 'block' : 'none';
+            btnSubmit.disabled = !hasAnswer;
+            btnNext.disabled = !hasAnswer;
+            btnPrev.disabled = (currentIndex === 0);
+
+            // 如果已经是最后一题且有答案，自动启用提交
+            if (currentIndex === total - 1 && hasAnswer) {
+                btnSubmit.disabled = false;
+            }
+        }
+
+        // ================================================================
+        //  选择选项
+        // ================================================================
+
+        function selectOption(animalId) {
+            answers[currentIndex] = animalId;
+            // 更新 UI
+            const items = optionsContainer.querySelectorAll('.option-item');
+            items.forEach(item => {
+                item.classList.toggle('selected', item.dataset.animalId === animalId);
+            });
+
+            // 更新按钮状态
+            const total = QUESTIONS.length;
+            const hasAnswer = answers[currentIndex] !== null;
+            if (currentIndex === total - 1) {
+                btnSubmit.disabled = false;
+            } else {
+                btnNext.disabled = false;
+            }
+
+            // 如果当前是最后一题，启用提交按钮
+            if (currentIndex === total - 1) {
+                btnSubmit.disabled = false;
+            }
+        }
+
+        // ================================================================
+        //  导航
+        // ================================================================
+
+        function goToPrev() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function goToNext() {
+            const total = QUESTIONS.length;
+            if (currentIndex < total - 1 && answers[currentIndex] !== null) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        // ================================================================
+        //  计算 & 显示结果
+        // ================================================================
+
+        function calculateResults() {
+            // 统计每种动物被选择的次数
+            const counts = {};
+            const totalAppearances = {};
+            ANIMAL_IDS.forEach(id => {
+                counts[id] = 0;
+                totalAppearances[id] = 0;
+            });
+
+            // 统计每种动物在所有题目中出现的总次数（用于计算百分比）
+            QUESTIONS.forEach(q => {
+                q.options.forEach(opt => {
+                    totalAppearances[opt.animalId] = (totalAppearances[opt.animalId] || 0) + 1;
+                });
+            });
+
+            // 统计用户选择
+            answers.forEach(animalId => {
+                if (animalId) {
+                    counts[animalId] = (counts[animalId] || 0) + 1;
+                }
+            });
+
+            // 计算百分比得分
+            const scores = {};
+            ANIMAL_IDS.forEach(id => {
+                const selected = counts[id] || 0;
+                const total = totalAppearances[id] || 1;
+                scores[id] = Math.round((selected / total) * 100);
+            });
+
+            // 找到最高分
+            let maxScore = 0;
+            let maxId = ANIMAL_IDS[0];
+            ANIMAL_IDS.forEach(id => {
+                if (scores[id] > maxScore) {
+                    maxScore = scores[id];
+                    maxId = id;
+                }
+            });
+
+            // 如果有并列，随机选一个（但保留所有数据展示）
+            const topIds = ANIMAL_IDS.filter(id => scores[id] === maxScore);
+            const finalId = topIds.length > 1 ? topIds[Math.floor(Math.random() * topIds.length)] : maxId;
+
+            return {
+                resultId: finalId,
+                scores: scores,
+                counts: counts,
+                totalAppearances: totalAppearances
+            };
+        }
+
+        function showResults() {
+            const data = calculateResults();
+            const animal = ANIMALS[data.resultId];
+            const scores = data.scores;
+
+            // 主结果
+            resultEmoji.textContent = animal.emoji;
+            resultName.textContent = animal.name;
+            resultType.textContent = animal.type;
+            resultDesc.textContent = animal.desc;
+
+            // 标签
+            resultTags.innerHTML = animal.tags.map(t => `<span>${t}</span>`).join('');
+
+            // 得分条（按分数从高到低排序）
+            const sorted = ANIMAL_IDS.slice().sort((a, b) => scores[b] - scores[a]);
+
+            scoreBars.innerHTML = '';
+            sorted.forEach(id => {
+                const a = ANIMALS[id];
+                const pct = scores[id] || 0;
+                const row = document.createElement('div');
+                row.className = 'score-row';
+
+                const emojiSpan = document.createElement('span');
+                emojiSpan.className = 'score-emoji';
+                emojiSpan.textContent = a.emoji;
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'score-label';
+                labelSpan.textContent = a.name;
+
+                const barBg = document.createElement('div');
+                barBg.className = 'score-bar-bg';
+                const barFill = document.createElement('div');
+                barFill.className = 'score-bar-fill';
+                barFill.style.width = '0%';
+                barFill.style.background = a.color || '#d9a89c';
+                barBg.appendChild(barFill);
+
+                const pctSpan = document.createElement('span');
+                pctSpan.className = 'score-percent';
+                pctSpan.textContent = pct + '%';
+
+                row.appendChild(emojiSpan);
+                row.appendChild(labelSpan);
+                row.appendChild(barBg);
+                row.appendChild(pctSpan);
+                scoreBars.appendChild(row);
+
+                // 延迟触发动画
+                setTimeout(() => {
+                    barFill.style.width = pct + '%';
+                }, 100 + Math.random() * 200);
+            });
+
+            showPage('page-result');
+        }
+
+        // ================================================================
+        //  重置测试
+        // ================================================================
+
+        function resetTest() {
+            // 重置状态
+            currentIndex = 0;
+            for (let i = 0; i < answers.length; i++) {
+                answers[i] = null;
+            }
+            showPage('page-welcome');
+            // 重置进度条
+            progressFill.style.width = '0%';
+            progressText.textContent = '0/10';
+            // 滚动到顶部
+            document.querySelector('.app-container').scrollTop = 0;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================================================================
+        //  分享功能（使用 Web Share API）
+        // ================================================================
+
+        function shareResult() {
+            const animal = ANIMALS[calculateResults().resultId];
+            const text = `🐾 我的小动物人格是「${animal.emoji} ${animal.name} · ${animal.type}」\n${animal.desc.slice(0, 40)}...\n\n✨ 来测测你是什么小动物吧！`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: '🐾 小动物人格测试',
+                    text: text,
+                }).catch(() => {});
+            } else {
+                // 降级：复制到剪贴板
+                navigator.clipboard.writeText(text + '\n\n👉 快来试试吧！').then(() => {
+                    alert('📋 结果已复制到剪贴板，快去分享给朋友吧！');
+                }).catch(() => {
+                    // 再降级：显示弹窗
+                    prompt('📋 复制以下内容分享给你的朋友：', text);
+                });
+            }
+        }
+
+        // ================================================================
+        //  事件绑定
+        // ================================================================
+
+        btnStart.addEventListener('click', () => {
+            showPage('page-quiz');
+            renderQuestion();
+        });
+
+        btnPrev.addEventListener('click', goToPrev);
+        btnNext.addEventListener('click', goToNext);
+
+        btnSubmit.addEventListener('click', () => {
+            // 检查是否所有题目都已作答
+            const allAnswered = answers.every(a => a !== null);
+            if (!allAnswered) {
+                alert('😅 还有题目没有回答哦，请完成所有题目再查看结果～');
+                return;
+            }
+            showResults();
+        });
+
+        btnRetest.addEventListener('click', resetTest);
+
+        btnShare.addEventListener('click', shareResult);
+
+        // 键盘支持（方便测试）
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                if (pageQuiz.classList.contains('active')) goToPrev();
+            } else if (e.key === 'ArrowRight') {
+                if (pageQuiz.classList.contains('active')) goToNext();
+            } else if (e.key === 'Enter') {
+                if (pageWelcome.classList.contains('active')) btnStart.click();
+                if (pageQuiz.classList.contains('active')) {
+                    if (btnSubmit.style.display !== 'none' && !btnSubmit.disabled) btnSubmit.click();
+                    else if (!btnNext.disabled) btnNext.click();
+                }
+            }
+        });
+
+        // ================================================================
+        //  初始化
+        // ================================================================
+
+        // 页面加载完成后，确保欢迎页可见
+        showPage('page-welcome');
+
+        // 随机打乱题目顺序？为了更好的体验，保持固定顺序但可以加一个 shuffle 选项
+        // 这里为了测试的一致性，不 shuffle 题目，但可以 shuffle 选项？
+        // 为了公平，我们可以对每个题目的选项顺序进行随机打乱，但为了用户友好，保持原样。
+        // 保持原样即可。
+
+        console.log('🐾 小动物人格测试已加载！');
+        console.log('📝 共 ' + QUESTIONS.length + ' 道题，' + ANIMAL_IDS.length + ' 种动物人格。');
+    </script>
+
+</body>
+</html>
